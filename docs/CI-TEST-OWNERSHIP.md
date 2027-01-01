@@ -38,9 +38,16 @@ core/          <- senih25/pbtg-open-mcp (public, pinned via repository variable 
 core/guard/    <- senih25/pbt-guard-pro (this repository, checked out with the job's own read token)
 ```
 
-No secret or cross-repository write token is required: the public repository needs only a normal
-read-only checkout. `guard/` is listed in the open-core `.gitignore` and excluded from the npm
-package (`package.json` `files`, enforced by `scripts/release-check.mjs`).
+Cross-repository access is read-only and least-privilege:
+
+- If `pbtg-open-mcp` is public, no secret is needed; the private workflow checks it out anonymously
+  with its own read token.
+- While `pbtg-open-mcp` is private, add an `OPEN_MCP_READ_TOKEN` secret to `pbt-guard-pro`: a
+  fine-grained PAT with **Contents: read** on `senih25/pbtg-open-mcp` only (no write, no other
+  repositories). Without it the integration checkout fails with `Repository not found`.
+
+`guard/` is listed in the open-core `.gitignore` and excluded from the npm package
+(`package.json` `files`, enforced by `scripts/release-check.mjs`).
 
 ## Test-license mode
 
