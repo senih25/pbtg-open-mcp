@@ -38,6 +38,13 @@ jobs:
       # typecheck, protocol + lifecycle + PBT-G unit tests, license artifacts, dependency licenses,
       # npm audit (upstream servers included), package contents (no guard/ in the npm package)
       - run: npm run check:release
+      - name: Report runtime provenance (commit + artifact hash)
+        run: node scripts/verify-provenance.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: provenance-node${{ matrix.node }}
+          path: dist/provenance.json
+          retention-days: 7
 
   live:
     # Keep the legacy job name: branch protection and release notes reference this exact status context.

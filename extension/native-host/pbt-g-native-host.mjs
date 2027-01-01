@@ -11,7 +11,9 @@ import { timingSafeEqual } from 'node:crypto';
 
 const EXPECTED_EXTENSION_ORIGIN = 'chrome-extension://onfclcamkflejmiocfhnmiefojgmenla/';
 const EXPECTED_CORE_VERSION = '0.3.0-rc.2';
-const EXPECTED_GUARD = 'PBT-G/0.2.2';
+const NATIVE_HOST_VERSION = '0.4.2';
+// Guard 0.2.x is compatible with this native host; exact patch upgrades must not break the bridge.
+const EXPECTED_GUARD_PREFIX = 'PBT-G/0.2.';
 const CORE_PORT = 47800;
 const EXTENSION_BRIDGE_PORT = Number(process.env.PBT_EXTENSION_BRIDGE_PORT ?? 47802);
 if (!Number.isInteger(EXTENSION_BRIDGE_PORT) || EXTENSION_BRIDGE_PORT < 1 || EXTENSION_BRIDGE_PORT > 65535) throw new Error('PBT_EXTENSION_BRIDGE_PORT must be a valid TCP port');
@@ -124,7 +126,7 @@ function assertCoreIdentity(state) {
   if (current.version !== EXPECTED_CORE_VERSION) {
     throw new Error('PBT-G Core version mismatch; refusing connection');
   }
-  if (current.guard !== EXPECTED_GUARD) {
+  if (typeof current.guard !== 'string' || !current.guard.startsWith(EXPECTED_GUARD_PREFIX)) {
     throw new Error('PBT-G Guard version mismatch; refusing connection');
   }
   let endpoint;
