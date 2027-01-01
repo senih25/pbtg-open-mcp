@@ -1,6 +1,6 @@
 # Production dependency license report
 
-Verification date: 2026-09-27. Command: `npx --yes license-checker --production --summary` (502 packages; the upstream MCP servers and their trees are included since they became pinned dependencies).
+Verification date: 2027-01-01 (chrome-devtools-mcp 1.17.0 upgraded from 1.15.0; its license changed from Apache-2.0 to BSD-3-Clause and is preserved in notices/CHROME-DEVTOOLS-MCP-LICENSE.txt). Command: `npx --yes license-checker --production --summary` (502 packages; the upstream MCP servers and their trees are included since they became pinned dependencies).
 
 | SPDX family reported | Count |
 |---|---:|

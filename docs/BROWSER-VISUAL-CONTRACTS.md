@@ -4,7 +4,7 @@
 
 This suite verifies the browser automation contract exposed by PBT-G. It is deliberately separate from the security E2E suite and does not scan public or customer websites.
 
-The test starts the built PBT Core with its bundled Guard, launches an isolated headless Chrome through the pinned chrome-devtools-mcp 1.15.0, and serves one deterministic HTML fixture from loopback only.
+The test starts the built PBT Core with its bundled Guard, launches an isolated headless Chrome through the pinned chrome-devtools-mcp 1.17.0, and serves one deterministic HTML fixture from loopback only.
 
 ## Coverage
 

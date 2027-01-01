@@ -37,7 +37,7 @@ Status: private pre-release development. The production release remains on hold.
 | Component | Version | Role |
 |---|---:|---|
 | @modelcontextprotocol/sdk | 1.32.1 | MCP client/server protocol |
-| chrome-devtools-mcp | 1.10.1 | Browser upstream |
+| chrome-devtools-mcp | 1.17.0 | Browser upstream (BSD-3-Clause) |
 | typescript | 5.9.3 | Development/build |
 | @types/node | 22.20.4 | Development types |
 
