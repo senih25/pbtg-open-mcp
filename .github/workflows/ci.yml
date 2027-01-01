@@ -1,6 +1,9 @@
 name: CI
 
-# Windows-first qualification: Linux/macOS CI is suspended.
+# Open-core qualification only: this repository publishes the Apache-2.0 orchestration layer.
+# PBT-G (proprietary guard/, LicenseRef-PBT-G-Proprietary) is NOT part of this repository or npm package.
+# Guard unit, Guard + Core E2E and guarded browser visual contracts run in the private pbt-guard-pro CI,
+# which checks this public repository out and mounts the Pro tree at guard/.
 on:
   push:
     branches: [main]
@@ -36,40 +39,17 @@ jobs:
       # npm audit (upstream servers included), package contents (no guard/ in the npm package)
       - run: npm run check:release
 
-  browser-visual:
-    name: Browser visual contracts / ${{ matrix.os }}
-    needs: release-gate
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22.x
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - name: Run guarded desktop/mobile visual contracts
-        run: npm run test:visual
-        env:
-          PBT_VISUAL_ARTIFACT_DIR: ${{ runner.temp }}/pbtg-visual
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: pbtg-visual-${{ matrix.os }}
-          path: ${{ runner.temp }}/pbtg-visual
-          retention-days: 7
-          if-no-files-found: ignore
   live:
-    # Keep the legacy job name: branch protection requires this exact status context.
+    # Keep the legacy job name: branch protection and release notes reference this exact status context.
+    # Scope changed after the open-core/proprietary split: this job is the unguarded open-core live check
+    # (real Chrome, 50-tool surface). The guarded live/E2E suite is owned by pbt-guard-pro CI.
     name: Live 47-tool check + PBT-G end to end (Windows, real Chrome)
     needs: release-gate
     runs-on: windows-latest
     timeout-minutes: 25
+    env:
+      # The open core must run with an explicit no-guard setting; guard/ is not shipped in this repository.
+      PBT_GUARD_MODULE: none
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -84,13 +64,27 @@ jobs:
           npm install --prefix "$env:RUNNER_TEMP/dc" --ignore-scripts --no-fund --save-exact @wonderwhy-er/desktop-commander@0.2.51
           if ($LASTEXITCODE -ne 0) { throw "Legacy provider install failed." }
           "PBT_DESKTOP_COMMANDER=$env:RUNNER_TEMP/dc/node_modules/@wonderwhy-er/desktop-commander" >> $env:GITHUB_ENV
-      - run: node --test --test-concurrency=1 test/lazy-terminal.test.mjs test/native-redaction.test.mjs
-      - run: node --test guard/test/e2e.test.mjs
-      - run: node scripts/healthcheck.mjs --mode on --json healthcheck.json
+      - run: node --test --test-concurrency=1 test/lazy-terminal.test.mjs
+      - name: Declare CI test scope and skipped proprietary suites
+        shell: pwsh
+        run: |
+          @(
+            'scope=open-core (Apache-2.0)'
+            'guard_directory_present=false'
+            'executed=release-gate (Node 20/22), lazy-terminal integration, 50-tool healthcheck (Guard off, isolated headless Chrome)'
+            'not_executed_here=PBT-G unit tests, Guard + Core E2E, guarded browser visual contracts'
+            'reason=PBT-G source is proprietary and lives in the private pbt-guard-pro repository'
+            'owned_by=senih25/pbt-guard-pro CI (checks out this repository and mounts guard/)'
+          ) | Set-Content -Encoding utf8 ci-scope.txt
+      - name: Run open-core 50-tool healthcheck (Guard off)
+        shell: pwsh
+        run: ./scripts/ci-healthcheck.ps1 -Mode off -OutFile healthcheck.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: healthcheck
-          path: healthcheck.json
+          path: |
+            healthcheck.json
+            ci-scope.txt
           retention-days: 7
-          if-no-files-found: ignore
+          if-no-files-found: error
