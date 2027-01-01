@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
-    "chrome-devtools-mcp": "1.15.0"
+    "chrome-devtools-mcp": "1.17.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
