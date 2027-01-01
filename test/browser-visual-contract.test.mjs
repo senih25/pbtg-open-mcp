@@ -12,6 +12,11 @@ import { ElicitRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { PNG } from 'pngjs';
 
 const root = path.resolve(import.meta.dirname, '..');
+for (const required of ['guard/index.mjs', 'guard/cli.mjs']) {
+  if (!fs.existsSync(path.join(root, required))) {
+    throw new Error(`Guarded visual contracts need the proprietary PBT-G tree at ${path.join(root, 'guard')} (${required} missing). Run them from the private pbt-guard-pro CI or mount guard/ locally.`);
+  }
+}
 const text = result => (result.content ?? []).map(item => item.text ?? '').join('\n');
 const pageIds = result => [...text(result).matchAll(/^(\d+):/gm)].map(match => Number(match[1]));
 
@@ -116,6 +121,8 @@ test('PBT-G browser visual contracts: desktop and mobile viewport rendering', { 
     env: {
       ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("PBT_"))),
       PBT_GUARD_POLICY: policyFile,
+      // Test-only mode: guarded integration tests use synthetic fixtures and no real Polar license.
+      PBT_GUARD_REQUIRE_LICENSE: '0',
       PBT_CHROME_ARGS: JSON.stringify(['--headless', '--isolated', '--no-usage-statistics']),
     },
   });

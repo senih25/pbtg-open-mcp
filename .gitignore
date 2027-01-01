@@ -10,6 +10,8 @@ test/.tmp-*
 release/
 artifacts/
 healthcheck.json
+# Proprietary PBT-G bundle is mounted here for local guarded runs only; never commit it.
+guard/
 *.before
 server_*.log
 
