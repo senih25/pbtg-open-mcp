@@ -20,23 +20,54 @@ Measured cost: 3–80 µs per call typical, under 1 ms for a 122 KB page snapsho
 
 ## Quick start
 
-> Not yet published to npm. Build from source first (see [Local build](#local-build)), then point your client at the absolute path of `dist/index.js`.
+### One-line installer (recommended)
+
+Windows PowerShell:
+
+```powershell
+irm https://pbtguard.tech/install.ps1 | iex
+```
+
+macOS / Linux:
+
+```sh
+curl -fsSL https://pbtguard.tech/install.sh | sh
+```
+
+The installer downloads the pinned release bundle over HTTPS, verifies its SHA-256, installs dependencies with `npm ci --omit=dev --ignore-scripts`, and creates the `pbt-g-mcp` launcher (Windows: `%LOCALAPPDATA%\PBT-G`, Unix: `~/.local/share/pbt-g` with a launcher in `~/.local/bin`). Restart your AI client after installation so it picks up the updated command path.
+
+Then point your MCP client at `pbt-g-mcp`:
 
 ```json
 {
   "mcpServers": {
     "personal-browser-terminal": {
-      "command": "node",
-      "args": ["<absolute-path-to-repo>/dist/index.js"],
+      "command": "cmd",
+      "args": ["/c", "pbt-g-mcp"],
       "env": {
-        "PBT_CHROME_ARGS": "[\"--auto-connect\",\"--no-usage-statistics\"]"
+        "PBT_POLAR_ORG_ID": "02c168cb-4d07-42d6-9da1-72162c6c8e29"
       }
     }
   }
 }
 ```
 
-Once the package is published, the same configuration works with `"command": "npx"` and `"args": ["-y", "personal-browser-terminal-mcp@latest"]`.
+On macOS / Linux use `"command": "pbt-g-mcp"` with an empty `args` array. A ready-to-download configuration for Claude Desktop, Cursor, JetBrains, OpenBot and VS Code is available at <https://pbtguard.tech/#install>.
+
+### From source
+
+See [Local build](#local-build), then point your client at the absolute path of `dist/index.js`:
+
+```json
+{
+  "mcpServers": {
+    "personal-browser-terminal": {
+      "command": "node",
+      "args": ["<absolute-path-to-repo>/dist/index.js"]
+    }
+  }
+}
+```
 
 ## Modes
 
