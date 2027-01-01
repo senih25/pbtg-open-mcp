@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | Orchestration layer (unified endpoint, namespacing, guard hook) | `src/`, `scripts/`, `bench/`, `test/`, `docs/` | Senih Bayankulu | Apache-2.0 | yes (`dist/`, `docs/`) |
 | PBT-G — security and control layer | `guard/` | Senih Bayankulu | Proprietary (`guard/LICENSE`), all rights reserved | **no** |
-| Chrome DevTools MCP | pinned dependency `chrome-devtools-mcp@1.15.0`, run as a child process | Google LLC and contributors | Apache-2.0 | no (installed as its own npm package) |
+| Chrome DevTools MCP | pinned dependency `chrome-devtools-mcp@1.17.0`, run as a child process | The Chromium Authors | BSD-3-Clause | no (installed as its own npm package) |
 | Desktop Commander MCP | optional legacy terminal provider (`@wonderwhy-er/desktop-commander@0.2.51`), installed by the user and run as a child process | Eduard Ruzga and contributors | MIT | no (not a dependency; installed separately by the user) |
 
 This is an open-core layout: the orchestration layer is open source, PBT-G is closed. `package.json` `files` excludes `guard/`, so an npm build is the open core only; the core loads PBT-G automatically when `guard/index.mjs` is present next to `dist/` (licensed/private installs).

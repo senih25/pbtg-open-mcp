@@ -4,8 +4,13 @@
   "description": "A license-compliant unified MCP server for browser automation and local terminal workflows.",
   "author": "Senih Bayankulu <senih@senihbayankulu.com> (https://github.com/senih25)",
   "homepage": "https://pbtguard.tech/",
-  "repository": { "type": "git", "url": "https://github.com/senih25/pbtg-open-mcp.git" },
-  "bugs": { "url": "https://github.com/senih25/pbtg-open-mcp/issues" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/senih25/pbtg-open-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/senih25/pbtg-open-mcp/issues"
+  },
   "type": "module",
   "bin": {
     "personal-browser-terminal-mcp": "dist/index.js"
@@ -40,7 +45,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
-    "chrome-devtools-mcp": "1.15.0"
+    "chrome-devtools-mcp": "1.17.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

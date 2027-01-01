@@ -6,6 +6,6 @@ This product consists of:
 - PBT-G, Personal Browser Terminal Guard (guard/) — original work, proprietary, see guard/LICENSE.
 
 It does not claim ownership of upstream components. Upstream components used at runtime:
-- Chrome DevTools MCP — Copyright Google LLC and contributors — Apache License 2.0.
+- Chrome DevTools MCP 1.17.0 — Copyright 2026 The Chromium Authors — BSD 3-Clause License.
 - Desktop Commander MCP (optional legacy terminal provider, installed separately by the user) — Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors — MIT License.
 See notices/CHROME-DEVTOOLS-MCP-LICENSE.txt and notices/DESKTOP-COMMANDER-LICENSE.txt.

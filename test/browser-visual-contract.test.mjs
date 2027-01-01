@@ -231,5 +231,5 @@ test('PBT-G browser visual contracts: desktop and mobile viewport rendering', { 
 
   const auditVerification = execFileSync(process.execPath, [path.join(root, 'guard/cli.mjs'), 'verify', auditLog], { encoding: 'utf8' }).trim();
   assert.match(auditVerification, /^OK: \d+ entries, chain intact/);
-  if (artifactDir) fs.writeFileSync(path.join(artifactDir, 'visual-contract-report.json'), JSON.stringify({ status: 'PASS', browser: 'Chrome via chrome-devtools-mcp@1.15.0', fixture: 'loopback-only synthetic HTML', comparison: 'deterministic generated golden PNG; 2/255 channel tolerance; 0.1% differing-pixel budget', viewports: evidence, auditVerification }, null, 2) + '\n');
+  if (artifactDir) fs.writeFileSync(path.join(artifactDir, 'visual-contract-report.json'), JSON.stringify({ status: 'PASS', browser: 'Chrome via chrome-devtools-mcp@1.17.0', fixture: 'loopback-only synthetic HTML', comparison: 'deterministic generated golden PNG; 2/255 channel tolerance; 0.1% differing-pixel budget', viewports: evidence, auditVerification }, null, 2) + '\n');
 });
