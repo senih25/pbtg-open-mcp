@@ -11,6 +11,7 @@ import { availableParallelism, homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { UPSTREAM, legacyTerminalCommand, upstreamCommand } from './upstream.js';
+import { assertRuntimeProvenance } from './provenance.js';
 import { StartupLog, Tail, childInitTimeout, childProcessOf, probeElevation } from './diagnostics.js';
 import { stripUnservedUi } from './descriptors.js';
 import { COMMANDS, cli } from './cli.js';
@@ -105,6 +106,11 @@ async function loadGuard(hooks: Hooks): Promise<Guard | null> {
 // Elicitation-based approval through one client's server: each MCP session asks its own user.
 const askVia = (server: Server | undefined) => createFormApprovalAsk(server);
 async function main() {
+  // Runtime provenance: production refuses missing, tampered, mismatched or unsigned builds; development logs warnings.
+  const provenance = assertRuntimeProvenance();
+  log.event('provenance', { mode: provenance.mode, ok: provenance.ok, errors: provenance.errors.length ? provenance.errors : undefined,
+    mcpVersion: provenance.manifest?.mcpVersion, guardVersion: provenance.manifest?.guardVersion, gitCommit: provenance.manifest?.gitCommit,
+    buildMode: provenance.manifest?.buildMode, artifact: provenance.manifest?.buildArtifactSha256 });
   // The guard is created before the children: its workspace roots become Chrome DevTools MCP's --workspace, so both layers enforce one workspace.
   log.event('start', { version: pkg.version, mode: shared ? 'core' : 'stdio', browser_mode: browserMode, node: process.version, platform: process.platform, ppid: process.ppid, entry: fileURLToPath(import.meta.url) });
   probeElevation(state => log.event('privilege', { elevation: state }));
@@ -442,6 +448,7 @@ async function main() {
             failed: r.filter(x => x.status === 'rejected').length }); },
         describe: id => router!.owned(id), busy: id => router!.busy(id),
         info: () => ({ product: 'personal-browser-terminal-mcp', mode: 'core', browserMode, version: pkg.version, pid: process.pid, ready: byKey.has('browser'), url: `${ep.url}/mcp`,
+          provenance: { ok: provenance.ok, buildMode: provenance.manifest?.buildMode ?? null, gitCommit: provenance.manifest?.gitCommit ?? null, artifact: provenance.manifest?.buildArtifactSha256 ?? null },
           uptime_s: Math.round((Date.now() - started) / 1000), rss_mb: Math.round(process.memoryUsage.rss() / 2 ** 20), guard: guard?.product ?? 'none',
           guardPolicySummary: readGuardPolicySummary(guard),
           limits: { ...router!.limits, maxSessions, idleMs, evictMs } }),

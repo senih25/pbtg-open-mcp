@@ -28,10 +28,10 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/generate-provenance.mjs",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test --test-concurrency=1 test/elicitation.test.mjs test/browserbase-provider.test.mjs test/unified.test.mjs test/lifecycle.test.mjs test/startup-diagnostics.test.mjs test/lazy-terminal.test.mjs test/upstream-resolution.test.mjs test/tool-descriptors.test.mjs test/core.test.mjs test/child-env.test.mjs test/extension-tabs.test.mjs test/native-tool-error.test.mjs test/native-filesystem-routing.test.mjs test/native-process-routing.test.mjs test/native-search-routing.test.mjs test/release-policy.test.mjs test/retired-tools.test.mjs test/unlisted-tools.test.mjs test/terminal-descriptors.test.mjs extension/test-service-worker-messages.mjs extension/test-service-worker-bridge.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 test/elicitation.test.mjs test/browserbase-provider.test.mjs test/unified.test.mjs test/lifecycle.test.mjs test/startup-diagnostics.test.mjs test/lazy-terminal.test.mjs test/upstream-resolution.test.mjs test/tool-descriptors.test.mjs test/core.test.mjs test/child-env.test.mjs test/extension-tabs.test.mjs test/native-tool-error.test.mjs test/native-filesystem-routing.test.mjs test/native-process-routing.test.mjs test/native-search-routing.test.mjs test/release-policy.test.mjs test/retired-tools.test.mjs test/unlisted-tools.test.mjs test/terminal-descriptors.test.mjs test/provenance.test.mjs extension/test-service-worker-messages.mjs extension/test-service-worker-bridge.mjs",
     "test:visual": "node --test test/browser-visual-contract.test.mjs",
     "healthcheck": "npm run build && node scripts/healthcheck.mjs",
     "smoke": "node scripts/child-smoke.mjs browser && node scripts/child-smoke.mjs terminal && node scripts/live-smoke.mjs",

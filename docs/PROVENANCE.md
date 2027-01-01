@@ -1,5 +1,22 @@
 # Current provenance — 0.3.0-rc.2
 
+> **Runtime provenance manifest (Görev 3):** Every `npm run build` now generates `dist/provenance.json`
+> (schema v1) containing product/package, MCP version, Guard version when `guard/` is mounted,
+> Git commit + dirty flag, build timestamp, Node version, lockfile SHA-256, SHA-256 tree digest of
+> `dist/`, default policy fingerprint, extension/native-host versions, compatibility range, build mode
+> (`release`/`test`), optional signature and a self-integrity hash. `scripts/verify-provenance.mjs`
+> compares the manifest with the actual `dist/` tree and `package.json`; `scripts/release-check.mjs`
+> fails the release gate on any mismatch. At startup `src/index.ts` calls `assertRuntimeProvenance()`:
+> in development mismatches are logged as warnings, in production (`NODE_ENV=production` or
+> `PBT_GUARD_ENV=production`) a missing, tampered, version-mismatched or unsigned/non-release manifest
+> refuses startup (`startup_failed`). CI uploads the manifest and reports commit + artifact hash.
+> Compatibility matrix: MCP `0.3.0-rc.2` ↔ Guard `>=0.2.3 <0.4.0` ↔ Native Host/Extension `0.4.2` ↔
+> Node `>=20`. Update/rollback: keep the previous `dist/` and its `provenance.json`; after an update or
+> rollback run `node scripts/verify-provenance.mjs` and compare the commit/artifact hash before start.
+> Unsigned `test` builds are for development only; release tags may set `PBTG_PROVENANCE_SIGNATURE`
+> (detached SSH signature, Task 10) and `PBTG_BUILD_MODE=release` on a clean worktree.
+
+
 Status: private pre-release development. The production release remains on hold. This document describes the current package line and the Elicitation capability-diagnostics work; it is not a signed release record.
 
 ## Identity
