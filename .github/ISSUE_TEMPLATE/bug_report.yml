@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible problem with the MCP server, CLI, guard or extension.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste tokens, cookies, personal paths, raw diagnostics (`raw-*` logs) or account details. Redact logs before sharing.
+        Security problems belong in a private GitHub security advisory, not a public issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Configuration or command used (redacted)
+        2. Tool called with arguments
+        3. Observed result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `personal-browser-terminal-mcp --version` or the package version.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Node.js version, Chrome version, MCP client.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted diagnostics
+      description: Optional. Remove tokens, cookies, URLs with credentials, local paths and personal data first.
+      render: text

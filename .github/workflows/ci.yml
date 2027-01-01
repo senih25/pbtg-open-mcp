@@ -1,0 +1,96 @@
+name: CI
+
+# Windows-first qualification: Linux/macOS CI is suspended.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-gate:
+    name: Release gate / Node ${{ matrix.node }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, node: 20.x }
+          - { os: windows-latest, node: 22.x }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      # typecheck, protocol + lifecycle + PBT-G unit tests, license artifacts, dependency licenses,
+      # npm audit (upstream servers included), package contents (no guard/ in the npm package)
+      - run: npm run check:release
+
+  browser-visual:
+    name: Browser visual contracts / ${{ matrix.os }}
+    needs: release-gate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Run guarded desktop/mobile visual contracts
+        run: npm run test:visual
+        env:
+          PBT_VISUAL_ARTIFACT_DIR: ${{ runner.temp }}/pbtg-visual
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pbtg-visual-${{ matrix.os }}
+          path: ${{ runner.temp }}/pbtg-visual
+          retention-days: 7
+          if-no-files-found: ignore
+  live:
+    # Keep the legacy job name: branch protection requires this exact status context.
+    name: Live 47-tool check + PBT-G end to end (Windows, real Chrome)
+    needs: release-gate
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Opt in to the pinned legacy provider (installed outside the package)
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP/dc" --ignore-scripts --no-fund --save-exact @wonderwhy-er/desktop-commander@0.2.51
+          if ($LASTEXITCODE -ne 0) { throw "Legacy provider install failed." }
+          "PBT_DESKTOP_COMMANDER=$env:RUNNER_TEMP/dc/node_modules/@wonderwhy-er/desktop-commander" >> $env:GITHUB_ENV
+      - run: node --test --test-concurrency=1 test/lazy-terminal.test.mjs test/native-redaction.test.mjs
+      - run: node --test guard/test/e2e.test.mjs
+      - run: node scripts/healthcheck.mjs --mode on --json healthcheck.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: healthcheck
+          path: healthcheck.json
+          retention-days: 7
+          if-no-files-found: ignore

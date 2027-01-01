@@ -1,0 +1,9 @@
+{
+    "name":  "com.bayankulu.pbt_g",
+    "description":  "PBT-G Local Control native messaging host",
+    "path":  "C:\\PROJELER\\PBT-G-native-host-safe-work-20261111\\work\\native-host\\pbt-g-host.cmd",
+    "type":  "stdio",
+    "allowed_origins":  [
+                            "chrome-extension://onfclcamkflejmiocfhnmiefojgmenla/"
+                        ]
+}

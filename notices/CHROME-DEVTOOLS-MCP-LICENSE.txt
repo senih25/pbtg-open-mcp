@@ -1,0 +1,3 @@
+See the complete Apache License 2.0 text in the upstream Chrome DevTools MCP repository: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE
+
+This notice accompanies the upstream component and is retained for redistribution compliance.

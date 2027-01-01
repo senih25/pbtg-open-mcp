@@ -1,0 +1,11 @@
+Personal Browser & Terminal MCP
+Copyright 2026 Senih Bayankulu (GitHub: senih25)
+
+This product consists of:
+- the orchestration layer (src/, scripts/, bench/, test/, docs/) — original work, Apache License 2.0;
+- PBT-G, Personal Browser Terminal Guard (guard/) — original work, proprietary, see guard/LICENSE.
+
+It does not claim ownership of upstream components. Upstream components used at runtime:
+- Chrome DevTools MCP — Copyright Google LLC and contributors — Apache License 2.0.
+- Desktop Commander MCP (optional legacy terminal provider, installed separately by the user) — Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors — MIT License.
+See notices/CHROME-DEVTOOLS-MCP-LICENSE.txt and notices/DESKTOP-COMMANDER-LICENSE.txt.

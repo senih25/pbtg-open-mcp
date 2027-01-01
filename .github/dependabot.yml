@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # Major migrations are separate projects: TypeScript 7 changes the compiler; @types/node must match
+      # the lowest supported runtime (engines: node >= 20) so newer Node APIs cannot be used by accident.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Upstream MCP servers are pinned on purpose; a bump must pass the live tool check before it lands.
+      upstream-mcp-servers:
+        patterns: ["chrome-devtools-mcp", "@wonderwhy-er/desktop-commander"]
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      # one PR (one CI run) for all workflow action updates
+      github-actions:
+        patterns: ["*"]

@@ -1,0 +1,11 @@
+{
+  "name": "pbt-g-chrome-native-host",
+  "version": "0.4.2",
+  "private": true,
+  "type": "module",
+  "description": "Native Messaging host dependencies for PBT-G Local Control Chrome extension.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1"
+  }
+}

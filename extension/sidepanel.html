@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PBT-G Workspace</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <img src="icons/pbt-g.png" alt="" width="34" height="34">
+      <div>
+        <strong>PBT-G Workspace</strong>
+        <span>Local AI + MCP · v0.4</span>
+      </div>
+    </div>
+    <div id="health" class="health offline"><span></span><b>Bağlanıyor</b></div>
+  </header>
+
+  <nav class="tabs" aria-label="Workspace sections">
+    <button class="tab active" data-tab="chat">Chat</button>
+    <button class="tab" data-tab="tools">Tools <span id="toolCount">0</span></button>
+    <button class="tab" data-tab="status">Status</button>
+  </nav>
+
+  <main>
+    <section id="chatTab" class="tab-panel active">
+      <div id="modelBanner" class="banner model-banner">
+        <div>
+          <span>Yerel model</span>
+          <strong id="modelState">Kontrol ediliyor…</strong>
+        </div>
+        <select id="modelSelect" aria-label="Yerel model seç"></select>
+      </div>
+
+      <div id="chatLog" class="chat-log">
+        <article class="msg assistant">
+          <div class="role">PBT-G</div>
+          <div class="bubble">Hazırım. İsteğinizi doğal dille yazabilirsiniz. Araç çağrıları PBT-G guard ve onay akışından geçer.</div>
+        </article>
+      </div>
+
+      <form id="chatForm" class="composer">
+        <textarea id="chatInput" rows="3" placeholder="Örn. açık sekmeleri listele ve hata veren sayfayı analiz et"></textarea>
+        <div class="composer-row">
+          <span id="agentState">Hazır</span>
+          <button id="sendChat" type="submit">Gönder</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="toolsTab" class="tab-panel">
+      <div class="tool-search">
+        <input id="toolSearch" type="search" placeholder="Araç ara…">
+        <button id="refreshTools" type="button">Yenile</button>
+      </div>
+      <div class="tool-layout">
+        <div id="toolList" class="tool-list"></div>
+        <div id="toolDetail" class="tool-detail empty-state">Bir araç seçin.</div>
+      </div>
+    </section>
+    <section id="statusTab" class="tab-panel">
+      <div id="statusGrid" class="status-grid"></div>
+      <button id="refreshStatus" type="button" class="wide">Durumu Yenile</button>
+    </section>
+  </main>
+
+  <dialog id="approvalDialog">
+    <form method="dialog">
+      <div class="approval-mark">!</div>
+      <h2>PBT-G Onayı</h2>
+      <p id="approvalMessage"></p>
+      <div class="approval-actions">
+        <button id="denyApproval" value="deny">Reddet</button>
+        <button id="allowApproval" value="allow" class="danger">Onayla</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "name": "personal-browser-terminal-mcp",
+  "version": "0.3.0-rc.2",
+  "description": "A license-compliant unified MCP server for browser automation and local terminal workflows.",
+  "author": "Senih Bayankulu <senih@senihbayankulu.com> (https://github.com/senih25)",
+  "type": "module",
+  "bin": {
+    "personal-browser-terminal-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/control-port.js",
+    "docs",
+    "extension",
+    "LICENSE",
+    "NOTICE",
+    "notices",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test --test-concurrency=1 test/elicitation.test.mjs test/browserbase-provider.test.mjs test/unified.test.mjs test/lifecycle.test.mjs test/startup-diagnostics.test.mjs test/lazy-terminal.test.mjs test/upstream-resolution.test.mjs test/tool-descriptors.test.mjs test/core.test.mjs test/child-env.test.mjs test/extension-tabs.test.mjs test/native-tool-error.test.mjs test/native-filesystem-routing.test.mjs test/native-process-routing.test.mjs test/native-search-routing.test.mjs test/release-policy.test.mjs test/retired-tools.test.mjs test/unlisted-tools.test.mjs test/terminal-descriptors.test.mjs extension/test-service-worker-messages.mjs extension/test-service-worker-bridge.mjs",
+    "test:visual": "node --test test/browser-visual-contract.test.mjs",
+    "healthcheck": "npm run build && node scripts/healthcheck.mjs",
+    "smoke": "node scripts/child-smoke.mjs browser && node scripts/child-smoke.mjs terminal && node scripts/live-smoke.mjs",
+    "bench": "node bench/startup.mjs && node bench/overhead.mjs && node bench/core.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:dependency-licenses": "npx --yes license-checker --production --summary",
+    "check:security": "npm audit --audit-level=high && npm --prefix extension audit --audit-level=high",
+    "check:consumer-audit": "node scripts/consumer-audit.mjs",
+    "check:release": "node scripts/require-windows-release.mjs && npm run test && npm run check:licenses && npm run check:dependency-licenses && npm run check:security && node scripts/release-check.mjs && npm run check:consumer-audit",
+    "prepublishOnly": "npm run check:release"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "chrome-devtools-mcp": "1.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "pngjs": "7.0.0",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "browser-automation",
+    "chrome-devtools",
+    "terminal",
+    "developer-tools"
+  ]
+}

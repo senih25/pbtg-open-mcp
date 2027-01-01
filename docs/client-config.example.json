@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "personal-browser-terminal": {
+      "command": "npx",
+      "args": ["-y", "personal-browser-terminal-mcp@latest"],
+      "env": {
+        "PBT_CHROME_ARGS": "[\"--auto-connect\",\"--no-usage-statistics\"]"
+      }
+    }
+  }
+}

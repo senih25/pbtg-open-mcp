@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+*.tgz
+*.sha256
+.env
+.env.*
+test/.tmp-*
+release/
+artifacts/
+healthcheck.json
+*.before
+server_*.log
+

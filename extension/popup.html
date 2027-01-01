@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PBT-G Local Control</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <img src="icons/pbt-g.png" alt="" width="42" height="42">
+      <div class="brand">
+        <h1>PBT-G</h1>
+        <p>Local Control · v0.4</p>
+      </div>
+      <span id="badge" class="badge neutral">Kontrol</span>
+    </header>
+
+    <section class="hero panel">
+      <div>
+        <span class="eyebrow">Güvenlik durumu</span>
+        <strong id="securityState">Kontrol ediliyor…</strong>
+      </div>
+      <span id="securityDot" class="status-dot neutral"></span>
+    </section>
+
+    <section class="panel metrics">
+      <div class="metric"><span>Çekirdek</span><strong id="coreState">—</strong></div>
+      <div class="metric"><span>Chrome</span><strong id="browserState">—</strong></div>
+      <div class="metric"><span>Guard</span><strong id="guard">—</strong></div>
+      <div class="metric"><span>Sürüm</span><strong id="version">—</strong></div>
+      <div class="metric"><span>Uptime</span><strong id="uptime">—</strong></div>
+      <div class="metric"><span>Bellek</span><strong id="memory">—</strong></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>Oturumlar</span>
+        <strong id="sessionCount">0</strong>
+      </div>
+      <div id="sessionList" class="session-list">
+        <div class="empty">Aktif oturum yok.</div>
+      </div>
+    </section>
+
+    <section class="panel limits">
+      <div class="section-title compact"><span>Çalışma limitleri</span></div>
+      <div class="limit-grid">
+        <div><span>Toplam süreç</span><strong id="maxProcesses">—</strong></div>
+        <div><span>Oturum başına</span><strong id="maxSessionProcesses">—</strong></div>
+        <div><span>Min. boş RAM</span><strong id="minFreeMb">—</strong></div>
+        <div><span>Maks. oturum</span><strong id="maxSessions">—</strong></div>
+      </div>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <div class="actions">
+      <button id="refresh" type="button">Yenile</button>
+      <button id="workspace" type="button" class="primary">Workspace Aç</button>
+      <button id="start" type="button" class="primary">Çekirdeği Başlat</button>
+    </div>
+
+    <footer>
+      Token, tam oturum kimlikleri ve hassas işlem verileri tarayıcıya gösterilmez.
+      Bağlantı yalnız yerel native host üzerinden kurulur.
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

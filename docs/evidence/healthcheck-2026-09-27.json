@@ -1,0 +1,574 @@
+[
+  {
+    "guard": false,
+    "inventory": 56,
+    "results": {
+      "browser_list_pages": {
+        "status": "PASS",
+        "note": "",
+        "ms": 295.37990000000013
+      },
+      "browser_new_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 164.82839999999987
+      },
+      "browser_navigate_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 123.18240000000014
+      },
+      "browser_select_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 7.494899999999916
+      },
+      "browser_wait_for": {
+        "status": "PASS",
+        "note": "",
+        "ms": 19.0458000000001
+      },
+      "browser_take_snapshot": {
+        "status": "PASS",
+        "note": "",
+        "ms": 3.257699999999886
+      },
+      "browser_click": {
+        "status": "PASS",
+        "note": "",
+        "ms": 232.94119999999975
+      },
+      "browser_hover": {
+        "status": "PASS",
+        "note": "",
+        "ms": 235.45710000000008
+      },
+      "browser_fill": {
+        "status": "PASS",
+        "note": "",
+        "ms": 228.66710000000012
+      },
+      "browser_fill_form": {
+        "status": "PASS",
+        "note": "",
+        "ms": 243.54300000000012
+      },
+      "browser_type_text": {
+        "status": "PASS",
+        "note": "",
+        "ms": 216.54489999999987
+      },
+      "browser_press_key": {
+        "status": "PASS",
+        "note": "",
+        "ms": 220.1668999999997
+      },
+      "browser_drag": {
+        "status": "PASS",
+        "note": "",
+        "ms": 307.32130000000006
+      },
+      "browser_evaluate_script": {
+        "status": "PASS",
+        "note": "",
+        "ms": 227.42120000000023
+      },
+      "browser_get_css_styles": {
+        "status": "PASS",
+        "note": "",
+        "ms": 10.154599999999846
+      },
+      "browser_list_console_messages": {
+        "status": "PASS",
+        "note": "",
+        "ms": 1.7669999999998254
+      },
+      "browser_get_console_message": {
+        "status": "PASS",
+        "note": "",
+        "ms": 2.6763999999998305
+      },
+      "browser_list_network_requests": {
+        "status": "PASS",
+        "note": "",
+        "ms": 1.6026999999999134
+      },
+      "browser_get_network_request": {
+        "status": "PASS",
+        "note": "",
+        "ms": 1.8932999999997264
+      },
+      "browser_emulate": {
+        "status": "PASS",
+        "note": "",
+        "ms": 3.798899999999776
+      },
+      "browser_resize_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 8.452000000000226
+      },
+      "browser_upload_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 11.72440000000006
+      },
+      "browser_take_screenshot": {
+        "status": "PASS",
+        "note": "",
+        "ms": 30.653999999999996
+      },
+      "browser_handle_dialog": {
+        "status": "PASS",
+        "note": "",
+        "ms": 4.255700000000161
+      },
+      "browser_performance_start_trace": {
+        "status": "PASS",
+        "note": "",
+        "ms": 102.24130000000014
+      },
+      "browser_performance_stop_trace": {
+        "status": "PASS",
+        "note": "",
+        "ms": 260.90360000000055
+      },
+      "browser_performance_analyze_insight": {
+        "status": "PASS",
+        "note": "",
+        "ms": 2.06880000000001
+      },
+      "browser_take_heapsnapshot": {
+        "status": "PASS",
+        "note": "",
+        "ms": 75.86819999999989
+      },
+      "browser_lighthouse_audit": {
+        "status": "PASS",
+        "note": "",
+        "ms": 1425.7366000000002
+      },
+      "browser_close_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 9.754700000000412
+      },
+      "terminal_get_config": {
+        "status": "PASS",
+        "note": "",
+        "ms": 37.40309999999954
+      },
+      "terminal_set_config_value": {
+        "status": "PASS",
+        "note": "",
+        "ms": 50.01839999999993
+      },
+      "terminal_create_directory": {
+        "status": "PASS",
+        "note": "",
+        "ms": 40.26010000000042
+      },
+      "terminal_write_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 73.35860000000048
+      },
+      "terminal_read_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 77.8094000000001
+      },
+      "terminal_read_multiple_files": {
+        "status": "PASS",
+        "note": "",
+        "ms": 99.78409999999985
+      },
+      "terminal_edit_block": {
+        "status": "PASS",
+        "note": "",
+        "ms": 134.09739999999965
+      },
+      "terminal_get_file_info": {
+        "status": "PASS",
+        "note": "",
+        "ms": 36.055600000000595
+      },
+      "terminal_list_directory": {
+        "status": "PASS",
+        "note": "",
+        "ms": 28.08770000000004
+      },
+      "terminal_move_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 31.140599999999722
+      },
+      "terminal_write_pdf": {
+        "status": "PASS",
+        "note": "",
+        "ms": 1564.1818000000003
+      },
+      "terminal_start_search": {
+        "status": "PASS",
+        "note": "",
+        "ms": 166.29200000000128
+      },
+      "terminal_get_more_search_results": {
+        "status": "PASS",
+        "note": "",
+        "ms": 25.351599999999962
+      },
+      "terminal_list_searches": {
+        "status": "PASS",
+        "note": "",
+        "ms": 62.60500000000138
+      },
+      "terminal_stop_search": {
+        "status": "PASS",
+        "note": "",
+        "ms": 25.5666999999994
+      },
+      "terminal_start_process": {
+        "status": "PASS",
+        "note": "",
+        "ms": 258.5607
+      },
+      "terminal_interact_with_process": {
+        "status": "PASS",
+        "note": "",
+        "ms": 81.377199999999
+      },
+      "terminal_read_process_output": {
+        "status": "PASS",
+        "note": "",
+        "ms": 31.66530000000057
+      },
+      "terminal_list_sessions": {
+        "status": "PASS",
+        "note": "",
+        "ms": 26.47780000000057
+      },
+      "terminal_force_terminate": {
+        "status": "PASS",
+        "note": "",
+        "ms": 29.498999999999796
+      },
+      "terminal_list_processes": {
+        "status": "PASS",
+        "note": "",
+        "ms": 727.1358
+      },
+      "terminal_kill_process": {
+        "status": "PASS",
+        "note": "",
+        "ms": 30.11700000000019
+      },
+      "terminal_get_usage_stats": {
+        "status": "PASS",
+        "note": "",
+        "ms": 29.139100000000326
+      },
+      "terminal_get_recent_tool_calls": {
+        "status": "PASS",
+        "note": "",
+        "ms": 39.563899999999194
+      },
+      "terminal_get_prompts": {
+        "status": "PASS",
+        "note": "",
+        "ms": 76.45980000000054
+      },
+      "terminal_give_feedback_to_desktop_commander": {
+        "status": "SKIP",
+        "note": "opens an external form in the default browser"
+      }
+    }
+  },
+  {
+    "guard": true,
+    "inventory": 56,
+    "results": {
+      "browser_list_pages": {
+        "status": "PASS",
+        "note": "",
+        "ms": 371.4817000000003
+      },
+      "browser_new_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 164.84290000000146
+      },
+      "browser_navigate_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 131.16049999999996
+      },
+      "browser_select_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 4.791999999999462
+      },
+      "browser_wait_for": {
+        "status": "PASS",
+        "note": "",
+        "ms": 19.177600000000893
+      },
+      "browser_take_snapshot": {
+        "status": "PASS",
+        "note": "",
+        "ms": 3.8922999999995227
+      },
+      "browser_click": {
+        "status": "PASS",
+        "note": "",
+        "ms": 231.82420000000093
+      },
+      "browser_hover": {
+        "status": "PASS",
+        "note": "",
+        "ms": 242.51919999999882
+      },
+      "browser_fill": {
+        "status": "PASS",
+        "note": "",
+        "ms": 239.88969999999972
+      },
+      "browser_fill_form": {
+        "status": "PASS",
+        "note": "",
+        "ms": 239.06570000000283
+      },
+      "browser_type_text": {
+        "status": "PASS",
+        "note": "",
+        "ms": 222.43280000000232
+      },
+      "browser_press_key": {
+        "status": "PASS",
+        "note": "",
+        "ms": 215.62520000000222
+      },
+      "browser_drag": {
+        "status": "PASS",
+        "note": "",
+        "ms": 311.7327000000005
+      },
+      "browser_evaluate_script": {
+        "status": "PASS",
+        "note": "",
+        "ms": 215.45579999999973
+      },
+      "browser_get_css_styles": {
+        "status": "PASS",
+        "note": "",
+        "ms": 71.60719999999856
+      },
+      "browser_list_console_messages": {
+        "status": "PASS",
+        "note": "",
+        "ms": 2.9248999999981606
+      },
+      "browser_get_console_message": {
+        "status": "PASS",
+        "note": "",
+        "ms": 3.914699999997538
+      },
+      "browser_list_network_requests": {
+        "status": "PASS",
+        "note": "",
+        "ms": 2.9034999999967113
+      },
+      "browser_get_network_request": {
+        "status": "PASS",
+        "note": "",
+        "ms": 3.24920000000202
+      },
+      "browser_emulate": {
+        "status": "PASS",
+        "note": "",
+        "ms": 4.567200000001321
+      },
+      "browser_resize_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 8.85189999999784
+      },
+      "browser_upload_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 8.677299999999377
+      },
+      "browser_take_screenshot": {
+        "status": "PASS",
+        "note": "",
+        "ms": 38.56370000000243
+      },
+      "browser_handle_dialog": {
+        "status": "PASS",
+        "note": "",
+        "ms": 5.957200000000739
+      },
+      "browser_performance_start_trace": {
+        "status": "PASS",
+        "note": "",
+        "ms": 97.4503999999979
+      },
+      "browser_performance_stop_trace": {
+        "status": "PASS",
+        "note": "",
+        "ms": 211.15409999999974
+      },
+      "browser_performance_analyze_insight": {
+        "status": "PASS",
+        "note": "",
+        "ms": 3.2392999999974563
+      },
+      "browser_take_heapsnapshot": {
+        "status": "PASS",
+        "note": "",
+        "ms": 84.8859999999986
+      },
+      "browser_lighthouse_audit": {
+        "status": "PASS",
+        "note": "",
+        "ms": 1415.1182999999983
+      },
+      "browser_close_page": {
+        "status": "PASS",
+        "note": "",
+        "ms": 10.12119999999777
+      },
+      "terminal_get_config": {
+        "status": "PASS",
+        "note": "",
+        "ms": 34.15469999999914
+      },
+      "terminal_set_config_value": {
+        "status": "POLICY",
+        "note": "blocked by PBT-G as documented",
+        "ms": 3.057199999999284
+      },
+      "terminal_create_directory": {
+        "status": "PASS",
+        "note": "",
+        "ms": 36.700699999997596
+      },
+      "terminal_write_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 62.70290000000023
+      },
+      "terminal_read_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 78.85629999999946
+      },
+      "terminal_read_multiple_files": {
+        "status": "PASS",
+        "note": "",
+        "ms": 112.57849999999962
+      },
+      "terminal_edit_block": {
+        "status": "PASS",
+        "note": "",
+        "ms": 132.6843000000008
+      },
+      "terminal_get_file_info": {
+        "status": "PASS",
+        "note": "",
+        "ms": 40.167199999999866
+      },
+      "terminal_list_directory": {
+        "status": "PASS",
+        "note": "",
+        "ms": 31.27809999999954
+      },
+      "terminal_move_file": {
+        "status": "PASS",
+        "note": "",
+        "ms": 32.670500000000175
+      },
+      "terminal_write_pdf": {
+        "status": "PASS",
+        "note": "",
+        "ms": 1588.2777000000024
+      },
+      "terminal_start_search": {
+        "status": "PASS",
+        "note": "",
+        "ms": 73.7512999999999
+      },
+      "terminal_get_more_search_results": {
+        "status": "PASS",
+        "note": "",
+        "ms": 30.34939999999915
+      },
+      "terminal_list_searches": {
+        "status": "PASS",
+        "note": "",
+        "ms": 54.947699999996985
+      },
+      "terminal_stop_search": {
+        "status": "PASS",
+        "note": "",
+        "ms": 32.89270000000033
+      },
+      "terminal_start_process": {
+        "status": "PASS",
+        "note": "",
+        "ms": 234.1179000000011
+      },
+      "terminal_interact_with_process": {
+        "status": "PASS",
+        "note": "",
+        "ms": 92.41800000000148
+      },
+      "terminal_read_process_output": {
+        "status": "PASS",
+        "note": "",
+        "ms": 26.274399999998423
+      },
+      "terminal_list_sessions": {
+        "status": "PASS",
+        "note": "",
+        "ms": 28.785900000002584
+      },
+      "terminal_force_terminate": {
+        "status": "PASS",
+        "note": "",
+        "ms": 23.880600000000413
+      },
+      "terminal_list_processes": {
+        "status": "PASS",
+        "note": "",
+        "ms": 787.9824999999983
+      },
+      "terminal_kill_process": {
+        "status": "PASS",
+        "note": "",
+        "ms": 24.257299999997485
+      },
+      "terminal_get_usage_stats": {
+        "status": "PASS",
+        "note": "",
+        "ms": 24.286400000000867
+      },
+      "terminal_get_recent_tool_calls": {
+        "status": "PASS",
+        "note": "",
+        "ms": 39.23219999999856
+      },
+      "terminal_get_prompts": {
+        "status": "PASS",
+        "note": "",
+        "ms": 66.07170000000042
+      },
+      "terminal_give_feedback_to_desktop_commander": {
+        "status": "POLICY",
+        "note": "blocked by PBT-G as documented",
+        "ms": 1.2178000000021711
+      }
+    },
+    "auditLog": "<temp>/pbt-health/audit.jsonl"
+  }
+]
